@@ -4,6 +4,16 @@
 
 You operate within a 3-layer architecture that separates concerns to maximize reliability. LLMs are probabilistic, whereas most business logic is deterministic and requires consistency. This system fixes that mismatch.
 
+## Project summary
+
+Personal stock analysis system in `stock-analyzer/`: Buffett-style value screening (metrics from the NMW value investing course), triage (review and select), and AI deep research (SEC filings, shareholder letters, news). It operationalizes the course methodology and adds qualitative research.
+
+- Stack: Next.js frontend, Python (FastAPI) backend, Railway hosting, Railway PostgreSQL on the private network.
+- Cost-conscious: free-tier data APIs (FMP primary, yfinance fallback, SEC EDGAR); the only paid cost is Claude API tokens.
+- Auth for v1: static token via Next.js middleware (single-user tool on a public Railway URL).
+- Backtesting and pattern training are Phase 2, deferred from v1.
+- Plan: `docs/plans/2026-05-15-001-feat-stock-analysis-pipeline-plan.md`. Requirements: `docs/brainstorms/stock-analysis-pipeline-requirements.md`. Course materials: `~/Desktop/Files/Finances/nmw/`.
+
 ## The 3-Layer Architecture
 
 **Layer 1: Directive (What to do)**
